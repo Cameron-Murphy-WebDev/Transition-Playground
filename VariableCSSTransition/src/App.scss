@@ -1,0 +1,77 @@
+section {
+  border: 1px solid white;
+  margin-bottom: 5px;
+  display: flex;
+  .Content,
+  .Animate {
+    width: 150px;
+    height: 150px;
+    background-color: aqua;
+    margin: 2px;
+  }
+}
+.Boxes {
+  display: flex;
+  width: 450px;
+  height: 150px;
+}
+.Animate-Test {
+  .Slide {
+    &.Active {
+      transform: translateX(100%);
+      display: inherit;
+      //Forward button pressed
+      &.Test-enter {
+        transform: translateX(0%);
+        &-active {
+          transform: translateX(100%);
+          transition: transform 1s;
+        }
+        &-done {
+          transform: translateX(100%);
+        }
+      }
+      //Reverse button pressed
+      &.Reverse.Test-enter {
+        transform: translateX(100%);
+        &-active {
+          transform: translateX(0%);
+          transition: transform 1s;
+        }
+        &-done {
+          transform: translateX(0%);
+        }
+      }
+    }
+    &.NotActive {
+      display: none;
+      //Forward button pressed
+      &.Test-exit {
+        display: inherit;
+        transform: translateX(100%);
+        &-active {
+          display: inherit;
+          transform: translateX(200%);
+          transition: transform 1s;
+        }
+        &-done {
+          display: none;
+        }
+      }
+      //Reverse button pressed
+      &.Reverse.Test-exit {
+        display: inherit;
+        transform: translateX(100%);
+        &-active {
+          display: inherit;
+          transform: translateX(0%);
+          transition: transform 1s;
+        }
+        &-done {
+          transform: translateX(0%);
+          display: none;
+        }
+      }
+    }
+  }
+}

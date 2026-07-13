@@ -1,0 +1,35 @@
+$transitionTime: 1s;
+
+.Box-Container {
+  display: grid;
+}
+
+.Grid {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(var(--cell-count, 10), 1fr);
+  grid-template-rows: repeat(var(--cell-count, 10), 1fr);
+  background-image: var(--grid-image);
+  background-size: cover;
+  background-position: center;
+
+  .Cell {
+    width: 100%;
+    height: 100%;
+    background-color: black;
+  }
+}
+
+//transitions
+.Fade {
+  &-enter {
+    opacity: 1;
+    &-active {
+      transition: opacity $transitionTime ease;
+      opacity: 0;
+    }
+    &-done {
+      opacity: 0;
+    }
+  }
+}

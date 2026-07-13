@@ -1,0 +1,73 @@
+$transitiontimestd: 1s;
+//General styles
+section {
+  border: 1px solid white;
+  margin-bottom: 5px;
+  display: flex;
+  .Animate,
+  .Item {
+    width: 100%;
+    height: 300px;
+  }
+  .Content {
+    display: flex;
+    height: 100%;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+  }
+}
+
+//Transition styles
+.Animate {
+  position: absolute;
+  z-index: -1;
+}
+.Items {
+  width: 800px;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+  background-color: white;
+  z-index: -1;
+}
+
+.Item {
+  &-enter {
+    transform: translateX(-100%);
+    order: -1;
+    &.Reverse {
+      order: 1;
+      transform: translateX(100%);
+    }
+    &-active {
+      transform: translateX(0%);
+      transition: transform $transitiontimestd;
+      order: -1;
+      &.Reverse {
+        transform: translateX(0%);
+        transition: transform $transitiontimestd;
+        order: 1;
+      }
+    }
+  }
+}
+
+.Item {
+  &-exit {
+    transform: translateX(0%);
+    &.Reverse {
+      order: -1;
+    }
+    &-active {
+      transform: translateX(100%);
+      transition: transform $transitiontimestd;
+      &.Reverse {
+        transform: translateX(-100%);
+        transition: transform $transitiontimestd;
+        order: -1;
+      }
+    }
+  }
+}
